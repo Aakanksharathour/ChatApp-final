@@ -7,8 +7,10 @@ A full-stack real-time chat application built with **React** (frontend) and **Sp
 | | URL | Platform |
 |---|---|---|
 | **Frontend** | https://chatapp-final.vercel.app | Vercel |
-| **Backend API** | https://vigilant-eagerness-production-7277.up.railway.app | Railway |
+| **Backend API** | https://chatapp-backend-test-ju56.onrender.com | Render |
 | **Database** | MongoDB Atlas (cloud) | AWS Mumbai |
+
+> **Note:** The backend is on Render's free tier, which sleeps after 15 minutes of inactivity. The first request after idling takes 20-50 seconds to wake up — this is expected, not a bug.
 
 **Test accounts** (password for all: `Test1234!`):
 
@@ -90,7 +92,7 @@ A full-stack real-time chat application built with **React** (frontend) and **Sp
 | Service | What it hosts |
 |---|---|
 | Vercel | React frontend |
-| Railway | Spring Boot backend |
+| Render | Spring Boot backend (free tier) |
 | MongoDB Atlas | Database (M0 free tier) |
 
 ---
