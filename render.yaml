@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: chatapp-backend
+    runtime: docker
+    rootDir: chatapp-backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: APP_BASE_URL
+        sync: false
+      - key: CORS_ALLOWED_ORIGIN
+        value: https://chatapp-final.vercel.app
