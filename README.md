@@ -253,8 +253,6 @@ Frontend starts at → **http://localhost:5173**
 ---
 
 ## 🧑‍💻 Author
-
-**Shantanu Rathor**
 GitHub: [@Aakanksharathour](https://github.com/Aakanksharathour)
 
 ---
