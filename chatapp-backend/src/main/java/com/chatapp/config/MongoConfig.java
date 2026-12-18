@@ -44,8 +44,9 @@ public class MongoConfig {
 
     @Bean
     public MongoClient mongoClient() throws Exception {
-        String uri = "mongodb+srv://springchat:Spring2026@cluster0.95lwtsy.mongodb.net/chatapp?appName=Cluster0";
-        log.info("Configuring MongoDB client — URI username: springchat");
+        String uri = mongoUri;
+        boolean useTls = uri.startsWith("mongodb+srv://") || uri.contains("tls=true") || uri.contains("ssl=true");
+        log.info("Configuring MongoDB client (TLS: {})", useTls);
 
         // ── Force TLS 1.2 at the JVM level before anything else ──────────
         // This must be done before any SSL socket is created.
@@ -76,7 +77,7 @@ public class MongoConfig {
         MongoClientSettings settings = MongoClientSettings.builder()
                 .applyConnectionString(new ConnectionString(uri))
                 .applyToSslSettings(builder -> {
-                    builder.enabled(true);
+                    builder.enabled(useTls);
                     builder.context(sslContext);
                     builder.invalidHostNameAllowed(true);
                 })
