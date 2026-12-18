@@ -260,3 +260,9 @@ GitHub: [@Aakanksharathour](https://github.com/Aakanksharathour)
 ## 📄 License
 
 This project is for educational purposes.
+
+## Troubleshooting
+
+- **Login/signup returns "unexpected error"** – the free Atlas cluster auto-pauses after 60 days of inactivity. Open MongoDB Atlas and click **Resume**.
+- **First request is slow** – the free Render instance spins down when idle; the first request can take ~60 s.
+- **Database URL** – set `MONGODB_URI` as an environment variable (Render in production). Never commit credentials. Without it the backend falls back to `mongodb://localhost:27017/chatapp`.
